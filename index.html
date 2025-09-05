@@ -1,0 +1,92 @@
+<html>
+  <head lang="en">
+    <title>TO DO LIST</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/image/11207691.png" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Mukta+Mahee:200,300,400|Abril+Fatface:400,700"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/todolist.css" />
+  </head>
+  <body>
+    <section>
+      <div class="container">
+        <div
+          class="welcome d-flex text-align-center jusify-content-center align-items-center"
+        >
+          <div class="welcome__content">
+            <h1>welcome to your tasks</h1>
+            <p>let's make it</p>
+            <button class="welcome__content--btn">press here!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="todoList d-flex text-align-center align-items-center">
+          <h2>TO DO LISTS</h2>
+          <div>
+            <input class="inputList" placeholder="Add Your Task..." />
+            <button class="btnList">Add!</button>
+          </div>
+          <ul class="todoList__content"></ul>
+        </div>
+      </div>
+    </section>
+    <script>
+      var btnWelcome = document.querySelector(".welcome__content--btn");
+      var todolist = document.querySelector(".todoList");
+      var inputList = document.querySelector(".inputList");
+      var btnList = document.querySelector(".btnList");
+      var parentElemet = document.querySelector(".todoList__content");
+      btnWelcome.addEventListener("click", function () {
+        todolist.classList.toggle("show");
+      });
+      function add() {
+        if (inputList.value.trim().length <= 3) {
+          alert("Your Task is under 3 word!");
+          inputList.value = "";
+          inputList.focus();
+          return;
+        }
+        var creatItem = document.createElement("LI");
+        var creatCheckBox = document.createElement("INPUT");
+        creatCheckBox.type = "checkbox";
+        creatCheckBox.classList.add("ipuCheck");
+        var creatFirstSpan = document.createElement("SPAN");
+        creatFirstSpan.classList.add("text");
+        creatItem.classList.add("color");
+        var closeList = document.createElement("SPAN");
+        closeList.textContent = "x";
+        closeList.classList.add("btnClose");
+        function closeBtn() {
+          closeList.parentElement.remove();
+        }
+        closeList.addEventListener("click", closeBtn);
+        creatCheckBox.addEventListener("click", function () {
+          creatFirstSpan.classList.toggle("line-through");
+        });
+        creatFirstSpan.textContent = inputList.value;
+        creatItem.appendChild(creatCheckBox);
+        creatItem.appendChild(creatFirstSpan);
+        creatItem.appendChild(closeList);
+        parentElemet.appendChild(creatItem);
+        inputList.value = "";
+        inputList.focus();
+      }
+      function enter() {
+        add();
+      }
+      function keyboard(e) {
+        if (e.keyCode === 13) {
+          add();
+        }
+      }
+      btnList.addEventListener("click", enter);
+      inputList.addEventListener("keydown", keyboard);
+    </script>
+  </body>
+</html>

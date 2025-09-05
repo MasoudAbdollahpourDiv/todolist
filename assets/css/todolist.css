@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Mukta Mahee";
+  background-color: #1d4f60;
+  letter-spacing: 2;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Abril Fatface";
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.col-1 {
+  width: 8.33%;
+}
+.col-2 {
+  width: 16.66%;
+}
+.col-3 {
+  width: 25%;
+}
+.col-4 {
+  width: 33.33%;
+}
+.col-5 {
+  width: 41.66%;
+}
+.col-6 {
+  width: 50%;
+}
+.col-7 {
+  width: 58.33%;
+}
+.col-8 {
+  width: 66.66%;
+}
+.col-9 {
+  width: 75%;
+}
+.col-10 {
+  width: 83.33%;
+}
+.col-11 {
+  width: 91.66%;
+}
+.col-12 {
+  width: 100%;
+}
+.row {
+  display: flex;
+}
+.d-flex {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+.text-align-center {
+  text-align: center;
+}
+.jusify-content-center {
+  justify-content: center;
+}
+.align-items-center {
+  align-items: center;
+}
+.welcome {
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+}
+.welcome .welcome__content {
+  padding: 200px;
+  background-color: #000;
+  background-color: #69a297;
+  border-radius: 20px;
+  color: #fff;
+  text-transform: uppercase;
+}
+.welcome .welcome__content h1 {
+  font-size: 42px;
+}
+.welcome .welcome__content p {
+  font-size: 25px;
+}
+.welcome .welcome__content .welcome__content--btn {
+  display: inline-block;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 16px 32px;
+  border-radius: 5px;
+  color: #1d4f60;
+  letter-spacing: 2;
+  border: 2px solid #1d4f60;
+  cursor: pointer;
+}
+.todoList {
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  background-color: #1d4f60;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 1s;
+}
+.todoList h2 {
+  color: #fff;
+  font-size: 30px;
+}
+.todoList.show {
+  visibility: visible;
+  opacity: 1;
+}
+.todoList .todoList__content {
+  width: 50%;
+  background-color: #ecf0f1;
+  border-radius: 5px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+.todoList .todoList__content .color {
+  color: #27ae60;
+  font-size: 18px;
+  text-align: left;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  transition: all 0.3s;
+}
+.todoList .todoList__content .color .text {
+  flex-grow: 1;
+  text-transform: capitalize;
+}
+.todoList .todoList__content .color .text.line-through {
+  text-decoration: line-through;
+  color: #c92a2a;
+  transition: all 0.3s;
+}
+.todoList .todoList__content .color:nth-child(even) {
+  background-color: #dee2e6;
+}
+.todoList .todoList__content .color:hover {
+  background-color: #69a297;
+  color: #fff;
+}
+.todoList .todoList__content .ipuCheck {
+  display: inline-block;
+  margin-right: 10px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.todoList .todoList__content .btnClose {
+  color: #000;
+  font-size: 20px;
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.todoList .todoList__content .btnClose:hover {
+  background-color: #c92a2a;
+  color: #fff;
+  font-size: 20px;
+}
+.todoList .inputList {
+  color: #1d4f60;
+  padding: 15px 20px;
+  padding-right: 120px;
+  border-radius: 5px;
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 20px;
+  margin-right: 20px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+}
+.todoList .btnList {
+  border-radius: 5px;
+  border: none;
+  display: inline-block;
+  padding: 10px 20px;
+  color: #fff;
+  font-size: 20px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  top: 7px;
+  left: 370px;
+  background-color: #1d4f60;
+  cursor: pointer;
+}
